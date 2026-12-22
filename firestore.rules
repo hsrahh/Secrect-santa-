@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /christmasWishes/{person} {
+      allow read: if person in ['harsh', 'shrusthi'];
+      // A person can create their own named entry once. No updates or deletes.
+      // This is a simple trust-based shared-link setup, not identity verification.
+      allow create: if person in ['harsh', 'shrusthi']
+                    && !exists(/databases/$(database)/documents/christmasWishes/$(person))
+                    && request.resource.data.keys().hasOnly(['wishes', 'createdAt'])
+                    && request.resource.data.wishes is list
+                    && request.resource.data.wishes.size() == 3
+                    && request.resource.data.wishes[0] is string
+                    && request.resource.data.wishes[1] is string
+                    && request.resource.data.wishes[2] is string;
+      allow update, delete: if false;
+    }
+  }
+}
