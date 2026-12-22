@@ -61,13 +61,15 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // 1) Replace these values with your Firebase project's web app config.
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT.appspot.com",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyBiIMq6cnV3nh4Wm3N4q3-4qV2O8P_jzSI",
+  authDomain: "secret-santa-1e749.firebaseapp.com",
+  projectId: "secret-santa-1e749",
+  storageBucket: "secret-santa-1e749.firebasestorage.app",
+  messagingSenderId: "349336951113",
+  appId: "1:349336951113:web:1dc4288eee8437f672e298",
+  measurementId: "G-V11BZ0972L"
 };
 const configured = !Object.values(firebaseConfig).some(v => v.startsWith("PASTE_"));
 let db;
